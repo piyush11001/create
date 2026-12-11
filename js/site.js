@@ -15,8 +15,8 @@
   const ua = navigator.userAgent || "", plat = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || "";
   const isMac = /Mac/i.test(plat) || /Macintosh/.test(ua);
   if (isMac) {
-    $$(".dl-main").forEach((a) => { a.textContent = "Get the Mac beta"; a.href = "https://forms.gle/UpcN618XezeTNM5a8"; });
-    $$(".dl-alt").forEach((a) => { a.textContent = "Get the Windows beta"; a.href = "https://forms.gle/UpcN618XezeTNM5a8"; });
+    $$(".dl-main").forEach((a) => { a.textContent = "Download for Mac"; a.href = "https://github.com/piyush11001/create/releases/download/v2.0.0/Create-Captions-2.0.0-Mac.zip"; });
+    $$(".dl-alt").forEach((a) => { a.textContent = "Download for Windows"; a.href = "https://github.com/piyush11001/create/releases/download/v2.0.0/Create-Captions-2.0.0-Windows.exe"; });
   }
   const mobile = /Android|iPhone|iPad|iPod/i.test(ua) || (navigator.userAgentData && navigator.userAgentData.mobile);
   if (mobile) $$(".dl-fine").forEach((f) => {
@@ -25,7 +25,8 @@
     note.textContent = "Create~ runs inside Premiere Pro, After Effects and DaVinci Resolve on a computer. Open this page on your Windows PC or Mac to install it.";
     f.parentNode.insertBefore(note, f);
   });
-  
+  if ($(".ver")) fetch("https://create-captions.onrender.com/api/version").then((r) => r.json()).then((v) => { if (v && v.version) $$(".ver").forEach((e) => (e.textContent = v.version)); }).catch(() => {});
+
   // ---------------------------------------------------------------- smooth scroll + header
   let lenis = null;
   if (motionOK && window.Lenis) {
