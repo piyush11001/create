@@ -15,8 +15,8 @@
   const ua = navigator.userAgent || "", plat = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || "";
   const isMac = /Mac/i.test(plat) || /Macintosh/.test(ua);
   if (isMac) {
-    $$(".dl-main").forEach((a) => { a.textContent = "Download for Mac"; a.href = "https://github.com/piyush11001/create/releases/download/v2.0.0/Create-Captions-2.0.0-Mac.zip"; });
-    $$(".dl-alt").forEach((a) => { a.textContent = "Download for Windows"; a.href = "https://github.com/piyush11001/create/releases/download/v2.0.0/Create-Captions-2.0.0-Windows.exe"; });
+    $$(".dl-main").forEach((a) => { a.textContent = "Download for Mac"; a.href = "https://github.com/piyush11001/create/releases/download/v2.1.0/Create-Captions-2.1.0-Mac.zip"; });
+    $$(".dl-alt").forEach((a) => { a.textContent = "Download for Windows"; a.href = "https://github.com/piyush11001/create/releases/download/v2.1.0/Create-Captions-2.1.0-Windows.exe"; });
   }
   const mobile = /Android|iPhone|iPad|iPod/i.test(ua) || (navigator.userAgentData && navigator.userAgentData.mobile);
   if (mobile) $$(".dl-fine").forEach((f) => {
