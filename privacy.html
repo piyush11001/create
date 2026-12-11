@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy — Create~ Captions</title>
+<meta name="description" content="What Create~ Captions stores about you, and what it never touches.">
+<link rel="icon" href="/create/img/favicon-32.png" sizes="32x32">
+<link rel="stylesheet" href="/create/css/site.css?v=23">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="/create/" aria-label="Create~ home"><svg viewBox="0 0 309 398" aria-hidden="true"><polygon points="92.7,0 123,0 123,274.6 0,274.6"/><polygon points="137,39 186.3,39 309,398 137,398"/></svg><span>Create<i>~</i></span></a>
+  <a class="btn btn-small" href="/create/#download" style="margin-left:auto">Get the beta</a>
+</header>
+<main class="doc" id="main">
+  <h1>Privacy</h1>
+  <p class="updated">Last updated 10 December 2026</p>
+
+  <h2>The short version</h2>
+  <p>Your video and audio never leave your computer. Lala, the speech AI inside Create~, runs locally. We store only what's needed for your account, and you can delete it yourself at any time.</p>
+
+  <h2>What we store</h2>
+  <ul>
+    <li><b>Account:</b> your name, email address, phone number (if you give one), how you sign in (password, Google or one-time code), when you joined, when you last signed in, how many times you've signed in, which editing app you used, and whether you asked for product emails.</li>
+    <li><b>Password:</b> stored only as a scrypt hash. We can't read it.</li>
+    <li><b>Sessions:</b> a hash of each sign-in token, so your panel stays signed in.</li>
+    <li><b>Usage counts:</b> simple events tied to your account, such as "captions made" (with the number of captions, the language and the Lala model), "placed on timeline" and "ElevenLabs connected". They help us see which features are used.</li>
+    <li><b>Downloads:</b> when someone downloads the installer we count it (operating system, version and the page it came from), without linking it to a person.</li>
+  </ul>
+
+  <h2>What we never collect</h2>
+  <ul>
+    <li>Your video, audio, captions, scripts or projects.</li>
+    <li>Your ElevenLabs API key. It's saved only on your computer and sent only to ElevenLabs.</li>
+    <li>Your IP address is used briefly in memory to stop password-guessing, and is not stored.</li>
+  </ul>
+
+  <h2>Other services involved</h2>
+  <ul>
+    <li><b>Google</b>, if you choose “Continue with Google”: Google tells us your name, email and Google account ID.</li>
+    <li><b>Email and SMS providers</b> deliver one-time sign-in codes to the address or number you enter.</li>
+    <li><b>Hugging Face</b> hosts Lala's speech model. The panel downloads it from there once, which shares your IP address with Hugging Face.</li>
+    <li><b>ElevenLabs</b>, only if you connect it: your caption text goes to ElevenLabs under your own account to make the voiceover.</li>
+    <li><b>Our hosting provider</b> runs the account server and this website.</li>
+  </ul>
+  <p>We don't sell your data or share it for advertising.</p>
+
+  <h2>Your choices</h2>
+  <ul>
+    <li><b>Delete your account:</b> in the panel, open the account menu (your initials) and choose Delete my account. Your account, sessions and usage events are removed immediately.</li>
+    <li><b>Correct your details:</b> sign in and change your name or phone in the panel, or write to us.</li>
+    <li><b>Product emails:</b> only if you ticked the box when signing up. Every email has a way to stop them.</li>
+  </ul>
+  <p>We follow India's Digital Personal Data Protection Act, 2023. If you live in the EU or UK, you also have the rights given by the GDPR, including access, correction, deletion and objection.</p>
+
+  <h2>Contact</h2>
+  <p>Questions about your data: write to <a href="mailto:privacy@your-domain.example" id="privacyMail">privacy@your-domain.example</a>.</p>
+</main>
+<footer class="foot"><nav aria-label="Legal"><a href="/create/">Home</a><a href="/create/privacy">Privacy</a><a href="/create/terms">Terms</a></nav><p>© 2026 Create~.</p></footer>
+</body>
+</html>

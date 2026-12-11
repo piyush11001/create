@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Create~ Captions — animated captions for Premiere Pro, After Effects and Resolve</title>
+<meta name="description" content="Create~ is an AI plug-in for Premiere Pro, After Effects and DaVinci Resolve. Lala watches and listens to your footage, writes intro titles that fit its mood, and turns speech into animated typography layers. Lala captions Hindi, Marathi, Urdu, Bengali, Tamil, Gujarati, Punjabi and English on your own computer, and ElevenLabs voiceovers are made right inside the panel.">
+<meta property="og:title" content="Create~ Captions">
+<meta property="og:description" content="Speech in, animated typography layers out. Made for Indian creators.">
+<meta property="og:image" content="/create/media/create-captions-ad-poster.jpg">
+<meta name="theme-color" content="#0F1311">
+<link rel="icon" href="/create/img/favicon-32.png" sizes="32x32">
+<link rel="icon" href="/create/img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/create/img/icon-256.png">
+<link rel="stylesheet" href="/create/vendor/lenis.css">
+<link rel="stylesheet" href="/create/css/site.css?v=24">
+<script src="/create/vendor/gsap.min.js" defer></script>
+<script src="/create/vendor/ScrollTrigger.min.js" defer></script>
+<script src="/create/vendor/SplitText.min.js" defer></script>
+<script src="/create/vendor/lenis.min.js" defer></script>
+<script src="/create/js/site.js?v=20" defer></script>
+</head>
+<body class="home">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top" id="top">
+  <a class="logo" href="/create/" aria-label="Create~ home">
+    <svg viewBox="0 0 309 398" aria-hidden="true"><polygon points="92.7,0 123,0 123,274.6 0,274.6"/><polygon points="137,39 186.3,39 309,398 137,398"/></svg>
+    <span>Create<i>~</i></span>
+  </a>
+  <nav aria-label="Main">
+    <a href="#ai">Intro AI</a>
+    <a href="#motion">182 motions</a>
+    <a href="#how">How it works</a>
+    <a href="#voice">Voiceover</a>
+    <a href="https://forms.gle/UpcN618XezeTNM5a8" target="_blank" rel="noopener">Join the beta</a>
+    <a href="https://piyush11001.github.io/">My work</a>
+  </nav>
+  <a class="btn btn-small" href="#get">Get the beta</a>
+</header>
+
+<main id="main">
+
+  <!-- 1. hero: the product's own output, and you can drive it -->
+  <section class="hero" id="hero">
+    <div class="hero-light" aria-hidden="true"></div>
+    <div class="hero-copy">
+      <p class="kicker">AI captions and intro titles for Premiere Pro, After Effects and DaVinci Resolve</p>
+      <h1 class="split">Say it. Watch it set itself in type.</h1>
+      <p class="lede">Lala, the AI inside Create~, watches and listens to your clip on your own computer. It writes intro titles that fit the mood, and places every spoken word on your timeline as its own animated layer. In Hindi, Marathi, Urdu, Bengali, Tamil, Gujarati, Punjabi and English.</p>
+      <div class="cta">
+        <a class="btn btn-main dl-main" href="https://forms.gle/UpcN618XezeTNM5a8">Get the Windows beta</a>
+        <a class="btn btn-ghost dl-alt" href="https://forms.gle/UpcN618XezeTNM5a8">Get the Mac beta</a>
+      </div>
+      <p class="fine dl-fine">Free beta: sign up and we email you the installer. Version <span class="ver">2.0.0</span>.</p>
+    </div>
+
+    <figure class="stage" aria-label="Captions appearing word by word as typography layers. Type your own line below to try it.">
+      <div class="frame" id="frame" title="Click to play again">
+        <div class="stack" id="stack" aria-hidden="true"></div>
+        <p class="sr-only" id="stackText" aria-live="polite"></p>
+        <span class="frame-tag"><span id="langName">Hindi</span> · Lala</span>
+      </div>
+      <div class="tl" aria-hidden="true"><div class="tl-track" id="tlTrack"></div><div class="tl-head" id="tlHead"></div></div>
+      <div class="play" role="group" aria-label="Try it">
+        <label class="play-input"><span class="sr-only">Type your own line</span>
+          <input id="tryText" maxlength="60" placeholder="Type your own line…" autocomplete="off" spellcheck="false">
+          <button class="play-go" id="tryGo" type="button">Play</button>
+        </label>
+        <div class="chips" id="motionChips" role="group" aria-label="Motion">
+          <button type="button" data-m="pop" aria-pressed="true">Pop</button>
+          <button type="button" data-m="bounce" aria-pressed="false">Bounce</button>
+          <button type="button" data-m="rise" aria-pressed="false">Rise</button>
+          <button type="button" data-m="type" aria-pressed="false">Type</button>
+          <button type="button" data-m="zoom" aria-pressed="false">Zoom</button>
+          <button type="button" data-m="glitch" aria-pressed="false">Glitch</button>
+        </div>
+      </div>
+    </figure>
+  </section>
+
+
+  <!-- 2. AI: Lala watches and listens, then directs -->
+  <section class="ai" id="ai" aria-labelledby="aiH">
+    <div class="ai-head">
+      <p class="kicker"><span class="ai-badge">New in 2.0</span> Intro AI</p>
+      <h2 id="aiH" class="split">It watches your footage. Then it writes the title.</h2>
+      <p class="lede">Drop in a clip and Lala reads it like an editor would: the light, the colour, the faces and how they feel, the place, the pace of the camera, what you can hear. Then it writes intro titles that fit, picks the font and the motion, and finds the quiet part of the frame to put them in.</p>
+    </div>
+
+    <div class="ai-skills" role="list">
+      <div class="ai-skill" role="listitem"><b>Sees</b><span>Scene and setting</span><span>Light and colour palette</span><span>Faces and expression</span><span>Camera move, pace and cuts</span></div>
+      <div class="ai-skill" role="listitem"><b>Hears</b><span>Speech in 9 languages</span><span>Sound events: wind, water, traffic, crowds</span><span>Music, tempo and loudness</span></div>
+      <div class="ai-skill" role="listitem"><b>Decides</b><span>The mood of the shot</span><span>Title and subtitle</span><span>Font, colour, motion</span><span>Where in the frame it sits</span></div>
+    </div>
+
+    <div class="ai-reels">
+      <figure class="ai-reel">
+        <img loading="lazy" src="/create/img/shots/v2-title-studio.webp?v=2" alt="A dark car studio with two light bars and a dancer; the title BORN IN THE DARK sits on the right with a soft violet glow.">
+        <figcaption><span class="read">Mysterious · car in a dark studio · near silence</span><b>“Born in the Dark”</b><i>Neon Flicker</i></figcaption>
+      </figure>
+      <figure class="ai-reel">
+        <img loading="lazy" src="/create/img/shots/v2-title-street.webp?v=2" alt="A car at night in the city; the title After Midnight in glossy liquid-glass letters with a frosted subtitle pill.">
+        <figcaption><span class="read">Night city drive · sounds: vehicle, car passing by</span><b>“After Midnight”</b><i>Liquid Glass</i></figcaption>
+      </figure>
+      <figure class="ai-reel">
+        <img loading="lazy" src="/create/img/shots/v2-title-world.webp?v=2" alt="Dusk on the Beagle Channel seen from a boat; the title THE END OF THE WORLD in wide spaced capitals beside the peaks.">
+        <figcaption><span class="read">Lonely · channel from a boat · sounds: boat, water</span><b>“The End of the World”</b><i>Tracking In</i></figcaption>
+      </figure>
+    </div>
+    <p class="ai-credit">Shot on Blackmagic cameras (Blackmagic Design sample footage). Every reading above is Lala's own, made inside the panel.</p>
+
+    <div class="ai-panel">
+      <figure><img loading="lazy" src="/create/img/shots/v2-intro-report.webp?v=2" alt="The Intro tab: Lala's reading of the clip, with mood bars, palette, scene, faces, motion, title space and sound."></figure>
+      <ul class="ai-points">
+        <li><b>Runs on your computer.</b> The vision and sound models download once, then work offline. Your footage is never uploaded.</li>
+        <li><b>Learns what's in frame.</b> A car, a boat, a smiling face: the words follow what it sees, not a template.</li>
+        <li><b>Want sharper lines?</b> Add your own Claude key and Lala sends it one frame plus the reading, nothing else.</li>
+        <li><b>On your timeline.</b> Titles go to Premiere Pro, After Effects and Resolve with your captions, as editable layers.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 3. the real panel rises from 3D as you scroll -->
+  <section class="reveal" id="reveal" aria-labelledby="revealH">
+    <div class="reveal-pin">
+      <h2 id="revealH" class="reveal-title"><span>Inside your editor.</span> <span>Not in a browser tab.</span></h2>
+      <div class="reveal-stage">
+        <div class="reveal-shot">
+          <img src="/create/img/premiere.jpg" width="1567" height="784" alt="Premiere Pro with the Create~ panel docked on the right. The Program monitor shows ADD A / LITTLE / MAGIC stacked in bold type, and the timeline has one graphic clip per word on video track 2.">
+          <span class="glare" aria-hidden="true"></span>
+        </div>
+        <ul class="reveal-notes" aria-label="What you're looking at">
+          <li class="n1"><b>The panel</b>docked next to your Program monitor</li>
+          <li class="n2"><b>The look</b>a typo stack with the key word in yellow</li>
+          <li class="n3"><b>The layers</b>one graphic clip per word on V2</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. scripts marquee -->
+  <section class="marquee" id="languages" aria-label="Languages Lala captions">
+    <div class="mq-row" data-dir="-1" aria-hidden="true">
+      <div class="mq-track"><span class="deva">हिन्दी</span><span>English</span><span class="deva">मराठी</span><span class="urdu">اردو</span><span class="beng">বাংলা</span><span class="taml">தமிழ்</span><span class="gujr">ગુજરાતી</span><span class="guru">ਪੰਜਾਬੀ</span><span>Hinglish</span></div>
+    </div>
+    <div class="mq-row ghost" data-dir="1" aria-hidden="true">
+      <div class="mq-track"><span class="taml">தமிழ்</span><span>Hinglish</span><span class="guru">ਪੰਜਾਬੀ</span><span class="deva">हिन्दी</span><span class="gujr">ગુજરાતી</span><span>English</span><span class="beng">বাংলা</span><span class="urdu">اردو</span><span class="deva">मराठी</span></div>
+    </div>
+    <p class="mq-note">Native script for 7 Indian languages, Hinglish, English, or any of them translated into English captions. <span class="sr-only">Languages: Hindi, Marathi, Urdu, Bengali, Tamil, Gujarati, Punjabi, English and Hinglish.</span></p>
+    <div class="wall-pick" id="wall" aria-label="Play a language in the player at the top">
+      <span>Play one up top:</span>
+      <button type="button" data-take="hi" lang="hi">हिन्दी</button><button type="button" data-take="mr" lang="mr">मराठी</button><button type="button" data-take="ta" lang="ta">தமிழ்</button><button type="button" data-take="bn" lang="bn">বাংলা</button><button type="button" data-take="gu" lang="gu">ગુજરાતી</button><button type="button" data-take="pa" lang="pa">ਪੰਜਾਬੀ</button><button type="button" data-take="ur" lang="ur">اردو</button><button type="button" data-take="hinglish">Hinglish</button><button type="button" data-take="en">English</button>
+    </div>
+  </section>
+
+  <!-- 4. every word is its own layer: scroll is the playhead -->
+  <section class="layers" id="layers" aria-labelledby="layersH">
+    <div class="layers-pin">
+      <div class="layers-copy">
+        <h2 id="layersH">Every word.<br>Its own layer.</h2>
+        <p class="lede">Not a caption track. Each word is a real graphic layer, timed to the voice, stacked like a typography reel and editable in Essential Graphics.</p>
+      </div>
+      <div class="layers-demo" aria-hidden="true">
+        <div class="ld-frame"><div class="ld-stack"><div class="ld-line"><span>ADD</span> <span>A</span></div><div class="ld-line big"><span class="key">LITTLE</span></div><div class="ld-line"><span>MAGIC.</span></div></div></div>
+        <div class="ld-tl">
+          <div class="ld-row"><i>V5</i><b class="ld-clip c4">Create~ · MAGIC.</b></div>
+          <div class="ld-row"><i>V4</i><b class="ld-clip c3">Create~ · LITTLE</b></div>
+          <div class="ld-row"><i>V3</i><b class="ld-clip c2">Create~ · A</b></div>
+          <div class="ld-row"><i>V2</i><b class="ld-clip c1">Create~ · ADD</b></div>
+          <div class="ld-row"><i>V1</i><b class="ld-clip footage">interview.mp4</b></div>
+          <span class="ld-head"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. how it works: a sideways walk through the real panel -->
+  <section class="how" id="how" aria-labelledby="howH">
+    <div class="how-pin">
+      <div class="how-head">
+        <h2 id="howH">Six steps. The real panel.</h2>
+        <p class="lede">Scroll and walk through it.</p>
+      </div>
+      <ol class="how-track">
+        <li><figure><img loading="lazy" src="/create/img/shots/01-sign-in.webp?v=2" alt="Create~ sign-in card with Google, email and phone code options."></figure><b><em>01</em>Install and sign in</b><span>Google, email or a code on your phone. One account for every app.</span></li>
+        <li><figure><img loading="lazy" src="/create/img/shots/02-auto-caption.webp?v=2" alt="Captions tab with Hindi selected and Lala listening to the clip."></figure><b><em>02</em>Auto-caption</b><span>Pick the language. Lala listens to the clip under your playhead, offline.</span></li>
+        <li><figure><img loading="lazy" src="/create/img/shots/05-clean-up.webp?v=2" alt="Clean up options: remove filler words, bleep swear words, add emojis."></figure><b><em>03</em>Clean it up</b><span>Drop “um”, bleep swear words, add emojis. Max characters, durations and gaps, done properly.</span></li>
+        <li><figure><img loading="lazy" src="/create/img/shots/03-looks.webp?v=2" alt="Looks library with One Word Punch, Spotlight and collage looks."></figure><b><em>04</em>Pick a look</b><span>30 looks, 182 motions, Mix and Letter Mix.</span></li>
+        <li><figure><img loading="lazy" src="/create/img/shots/06-voiceover.webp?v=2" alt="Voiceover card connected to ElevenLabs."></figure><b><em>05</em>Add a voiceover</b><span>ElevenLabs inside the panel. No browser, no downloads.</span></li>
+        <li><figure><img loading="lazy" src="/create/img/shots/07-place.webp?v=2" alt="Timeline layer options: Typo stack, one word at a time, phrase layers or caption track."></figure><b><em>06</em>It's on your timeline</b><span>Edit anything in the panel and the timeline follows, live.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 6. ElevenLabs -->
+  <section class="voice" id="voice" aria-labelledby="voiceH">
+    <div class="voice-glow" aria-hidden="true"></div>
+    <div class="voice-copy">
+      <p class="kicker">ElevenLabs, built in</p>
+      <h2 id="voiceH" class="split">Your captions, voiced. Without leaving Premiere.</h2>
+      <ol class="voice-steps">
+        <li><b>Connect once.</b> Paste your ElevenLabs key; it stays on your computer.</li>
+        <li><b>Pick a voice.</b> Any ElevenLabs voice, including your own clone.</li>
+        <li><b>Make voiceover.</b> The audio lands on your timeline and the captions re-time to it.</li>
+      </ol>
+    </div>
+    <div class="vd-card">
+      <div class="vd-head"><span class="vd-dot"></span>ElevenLabs connected <em>78,600 credits left</em></div>
+      <div class="vd-row"><span>Voice</span><b>Aarav · Indian · male</b></div>
+      <div class="vd-row"><span>Model</span><b>Multilingual v2</b></div>
+      <p class="vd-text" id="vdText" lang="hi"><span>आज</span> <span>हम</span> <span>कुछ</span> <span>नया</span> <span>बनाएंगे</span></p>
+      <div class="vd-wave" id="vdWave" aria-hidden="true"></div>
+      <button class="btn btn-main vd-go" id="vdGo" type="button">Make voiceover</button>
+      <div class="vd-tl" aria-hidden="true">
+        <div class="vd-track"><span>V2</span><i class="vd-clip cap">Create~ captions</i></div>
+        <div class="vd-track"><span>A2</span><i class="vd-clip aud" id="vdAudio">Create~ voiceover · Aarav</i></div>
+      </div>
+      <p class="vd-done" id="vdDone" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <!-- 7. bento -->
+  <section class="bento" aria-labelledby="bentoH">
+    <h2 id="bentoH">Everything a caption needs.</h2>
+    <div class="bento-grid">
+      <article class="tile t-offline">
+        <div class="tile-vis"><svg viewBox="0 0 120 120" aria-hidden="true"><rect x="22" y="52" width="76" height="52" rx="12"/><path d="M38 52V40a22 22 0 0 1 44 0v12" fill="none" stroke-width="9" stroke-linecap="round"/><circle cx="60" cy="76" r="7"/></svg></div>
+        <h3>Your footage never leaves your computer</h3><p>Lala runs inside the panel. Works offline after one model download.</p>
+      </article>
+      <article class="tile t-ai">
+        <div class="tile-vis"><img loading="lazy" src="/create/img/shots/v2-intro-titles.webp?v=2" alt="Intro title suggestions written by Lala for a clip."></div>
+        <h3>Intro titles, written for your shot</h3><p>Mood, scene, faces and sound in; a title, subtitle, font and motion out.</p>
+      </article>
+      <article class="tile t-motion">
+        <div class="tile-vis"><span class="motion-word" id="motionWord">Create</span></div>
+        <div class="chips" id="motionPick" aria-label="Pick a motion to preview it">
+          <button type="button" data-m="pop">Pop</button><button type="button" data-m="bounce">Bounce</button><button type="button" data-m="zoom">Zoom</button><button type="button" data-m="stamp">Stamp</button><button type="button" data-m="flip">Flip</button><button type="button" data-m="glitch">Glitch</button><button type="button" data-m="wave">Wave</button>
+        </div>
+        <h3>182 motions in 14 groups</h3><p>Kinetic type, motion graphics, particles, liquid glass, 3D and cinematic titles.</p>
+      </article>
+      <article class="tile t-mix">
+        <div class="tile-vis mix-word" aria-label="The word Create with each letter in a different font"><span class="f1">C</span><span class="f2">r</span><span class="f3">e</span><span class="f4">a</span><span class="f5">t</span><span class="f6">e</span></div>
+        <h3>Letter Mix</h3><p>Swap single letters for other fonts or collage tiles. Save it as your own font.</p>
+      </article>
+      <article class="tile t-clean">
+        <div class="tile-vis clean-vis" aria-hidden="true"><s>um,</s> this is <span class="bleep">f**king</span> amazing 🔥</div>
+        <h3>Clean up</h3><p>Fillers out, swear words bleeped, emojis on keywords.</p>
+      </article>
+      <article class="tile t-script">
+        <div class="tile-vis script-vis" aria-hidden="true"><span>your words</span><i>→</i><span>timed to the voice</span></div>
+        <h3>Bring your script</h3><p>Paste it and Lala times every word, spelling untouched.</p>
+      </article>
+      <article class="tile t-export">
+        <div class="tile-vis badges" aria-hidden="true"><span>SRT</span><span>VTT</span><span>TXT</span><span>Caption track</span></div>
+        <h3>Every format out</h3><p>For clients who still want plain subtitles.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- 7b. motion library -->
+  <section class="lib" id="motion" aria-labelledby="libH">
+    <div class="lib-copy">
+      <p class="kicker">Motion library</p>
+      <h2 id="libH">182 ways to move a word.</h2>
+      <p class="lede">Fourteen groups, from quiet fades to motion graphics. Particles that gather into letters. Liquid-glass type with a moving shine. Cubes, carousels and orbits in 3D. Hover to preview, star the ones you love, add an out-animation.</p>
+      <ul class="lib-groups"><li>Essentials</li><li>Fade &amp; Focus</li><li>Slide &amp; Mask</li><li>Pop &amp; Scale</li><li>Bounce &amp; Spring</li><li>Rotate &amp; Flip</li><li>Kinetic Type</li><li>Glitch &amp; Digital</li><li>Emphasis Loops</li><li>Motion Graphics</li><li class="hot">Particles</li><li class="hot">Liquid Glass</li><li>3D Motion</li><li>Cinematic Titles</li></ul>
+    </div>
+    <div class="lib-shots">
+      <figure><img loading="lazy" src="/create/img/shots/v2-motion-glass.webp?v=2" alt="The Motion tab showing the Liquid Glass group, with a glass title on a night city shot."></figure>
+      <figure><img loading="lazy" src="/create/img/shots/v2-motion-particles.webp?v=2" alt="The Motion tab showing the Particles group: dust, sparkle, embers, snowfall, confetti."></figure>
+    </div>
+  </section>
+
+  <!-- 8. compare -->
+  <section class="compare" aria-labelledby="cmpH">
+    <h2 id="cmpH">Not another cloud caption app.</h2>
+    <div class="cmp">
+      <div class="cmp-row head"><span></span><b>Create~</b><b>Cloud caption apps</b></div>
+      <div class="cmp-row"><span>Where your audio goes</span><b>Stays on your computer</b><i>Uploaded to their servers</i></div>
+      <div class="cmp-row"><span>Without internet</span><b>Works, after one download</b><i>Doesn't</i></div>
+      <div class="cmp-row"><span>Result in your editor</span><b>Editable layers, placed for you</b><i>A video or subtitle file to import</i></div>
+      <div class="cmp-row"><span>Change a word later</span><b>Edit it, the timeline updates</b><i>Fix, export, re-import</i></div>
+      <div class="cmp-row"><span>Voiceover</span><b>ElevenLabs inside the panel</b><i>A separate tool</i></div>
+      <div class="cmp-row"><span>Indian scripts</span><b>7 languages + Hinglish</b><i>Varies</i></div>
+      <div class="cmp-row"><span>Reads your footage</span><b>Mood, scene, faces, sound, on your PC</b><i>Text only</i></div>
+    </div>
+  </section>
+
+  <!-- 9. the ad -->
+  <section class="tour" aria-labelledby="tourH">
+    <h2 id="tourH">The 26-second version.</h2>
+    <div class="tour-video">
+      <video id="tourVideo" controls muted playsinline preload="none" poster="/create/media/create-captions-ad-poster.jpg">
+        <source src="/create/media/create-captions-ad-16x9.mp4" type="video/mp4">
+      </video>
+    </div>
+  </section>
+
+  <!-- 10. questions -->
+  <section class="faq" id="faq" aria-labelledby="faqH">
+    <h2 id="faqH">Questions</h2>
+    <div class="faq-list">
+      <details><summary>Does my video get uploaded anywhere?</summary><p>No. Lala runs inside the panel on your computer. Create~ only stores your account details and simple usage counts tied to your account; deleting your account deletes them. If you use the ElevenLabs voiceover, your caption text goes to ElevenLabs under your own account.</p></details>
+      <details><summary>What does Intro AI look at, and where?</summary><p>Lala samples a few frames and the sound of your clip and reads them on your computer: light and colour, motion, composition, scene and mood, faces and expression, and sound events. The vision and sound models (about 200 MB) download once from Hugging Face and are then cached. Nothing is uploaded unless you add your own Claude API key, in which case one frame and the reading go to Claude under your account.</p></details>
+      <details><summary>What do I need?</summary><p>Windows 10/11 or macOS 12+, 8 GB RAM (16 GB for the Accurate model), and Premiere Pro 2022+, After Effects 2021+ or DaVinci Resolve Studio 18+. Internet to sign in and once to download Lala's model (41–249 MB).</p></details>
+      <details><summary>Do I need an ElevenLabs account?</summary><p>Only for voiceovers: a free or paid ElevenLabs account, whose API key you paste into the panel once. Everything else works without it.</p></details>
+      <details><summary>Which Lala model should I pick?</summary><p>Balanced (77 MB) for most clips, Accurate (249 MB) for Hindi and noisy audio, Fast (41 MB) for quick drafts.</p></details>
+      <details><summary>Windows or macOS warns about the installer.</summary><p>Windows: More info › Run anyway. Mac: right-click “Install Create~ Captions.command” › Open › Open. The installers aren't code-signed yet.</p></details>
+      <details><summary>Does it work in DaVinci Resolve's free version?</summary><p>No, Blackmagic only allows workflow plug-ins in Resolve Studio. You can still export an SRT from Premiere or After Effects.</p></details>
+      <details><summary>How do I uninstall or delete my account?</summary><p>Uninstall from Windows Settings › Apps, or with “Uninstall Create~ Captions.command” on a Mac. Delete your account from the account menu in the panel.</p></details>
+    </div>
+  </section>
+
+  <!-- 11. finale -->
+  <section class="finale" id="get" aria-labelledby="getH">
+    <div class="finale-light" aria-hidden="true"></div>
+    <p class="finale-word" aria-hidden="true">Create<i>~</i></p>
+    <h2 id="getH">Captions that move.</h2>
+    <div class="cta">
+      <a class="btn btn-main dl-main" href="https://forms.gle/UpcN618XezeTNM5a8">Get the Windows beta</a>
+      <a class="btn btn-ghost dl-alt" href="https://forms.gle/UpcN618XezeTNM5a8">Get the Mac beta</a>
+    </div>
+    <p class="beta-cta"><a class="btn btn-ghost" href="https://forms.gle/UpcN618XezeTNM5a8" target="_blank" rel="noopener">Join the 2.0 beta and share a testimonial</a></p>
+    <p class="fine dl-fine">Free beta: sign up and we email you the installer. Version <span class="ver">2.0.0</span>. Made by <a href="https://piyush11001.github.io/">Piyush Kumar</a></p>
+  </section>
+</main>
+
+<footer class="foot">
+  <a class="logo" href="/create/" aria-label="Create~ home">
+    <svg viewBox="0 0 309 398" aria-hidden="true"><polygon points="92.7,0 123,0 123,274.6 0,274.6"/><polygon points="137,39 186.3,39 309,398 137,398"/></svg>
+    <span>Create<i>~</i></span>
+  </a>
+  <nav aria-label="Footer"><a href="https://piyush11001.github.io/">My work</a><a href="/create/privacy">Privacy</a><a href="/create/terms">Terms</a><a href="#faq">Help</a></nav>
+  <p>© 2026 Create~. Premiere Pro and After Effects are trademarks of Adobe. DaVinci Resolve is a trademark of Blackmagic Design. ElevenLabs is a trademark of ElevenLabs.</p>
+</footer>
+</body>
+</html>
